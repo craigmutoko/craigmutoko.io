@@ -3,341 +3,418 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Craig Mutoko — IT Infrastructure, Network &amp; Azure Support, London</title>
-<meta name="description" content="Reliable IT infrastructure, network and Microsoft Azure support for small and mid-sized UK businesses. London-based engineer with 10+ years in enterprise IT.">
-<meta property="og:title" content="Craig Mutoko — IT that keeps your business running">
-<meta property="og:description" content="Network, server, Microsoft 365 and Azure support for UK businesses.">
+<title>IT Support for Small Businesses in London | Craig Mutoko</title>
+<meta name="description" content="Friendly, reliable IT support for small and mid-sized UK businesses. Network, servers, Microsoft 365 and Azure support from a London-based engineer with 10+ years in enterprise IT.">
+<meta property="og:title" content="IT Support for Small Businesses | Craig Mutoko">
+<meta property="og:description" content="Network, server, Microsoft 365 and Azure support for UK businesses. Free first chat.">
 <meta property="og:url" content="https://www.craigmutoko.co.uk/">
 <meta name="theme-color" content="#121E22">
 <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --slate:#121E22; --slate-2:#172529; --grid:#1B2A2F; --edge:#2C3F45;
-    --paper:#EEF1F0; --white:#FFFFFF;
-    --up:#2EC4B6; --up-deep:#0B6E66; --up-tint:#DDF3F0;
-    --ink-2:#3A4A4E; --on-dark:#C9D6D8; --dim:#8FA4A8; --line:#CCD5D4;
+    --slate:#121E22; --slate-2:#1B2A2F; --edge:#2C3F45;
+    --mist:#EEF1F0; --mist-2:#F6F8F7; --white:#FFFFFF;
+    --teal:#2EC4B6; --teal-deep:#0B6E66; --teal-tint:#E1F4F1;
+    --ink:#3A4A4E; --muted:#5E6E72; --line:#D9E0DF; --on-dark:#C9D6D8;
     --mono:'JetBrains Mono', ui-monospace, monospace;
-    --sans:'IBM Plex Sans', system-ui, sans-serif;
-    --wide:'Archivo', 'IBM Plex Sans', sans-serif;
+    --sans:'Roboto', system-ui, -apple-system, sans-serif;
+    --r:12px;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
-  body{background:var(--paper); color:var(--slate); font-family:var(--sans); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;}
+  body{background:var(--white); color:var(--slate); font-family:var(--sans); font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;}
   a{color:inherit;}
-  .wrap{max-width:1200px; margin:0 auto; padding:0 28px;}
-  .display{font-family:var(--wide); font-stretch:120%; font-weight:800; letter-spacing:-0.03em; line-height:0.98;}
-  .kicker{font-family:var(--mono); font-size:13px; letter-spacing:0.06em; text-transform:uppercase; color:var(--up-deep); display:flex; gap:10px; align-items:center;}
-  .kicker::before{content:'>'; font-weight:700;}
-  .dark .kicker{color:var(--up);}
+  .wrap{max-width:1200px; margin:0 auto; padding:0 24px;}
+  h1,h2,h3{font-weight:700; letter-spacing:-0.015em; line-height:1.12;}
+  h2{font-size:clamp(30px, 3.6vw, 44px);}
+  .eyebrow{font-size:14px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--teal-deep); margin-bottom:12px;}
+  .center{text-align:center;}
+  .center p.sub{margin-left:auto; margin-right:auto;}
+  p.sub{color:var(--ink); font-size:19px; max-width:680px; margin-top:16px;}
+  a:focus-visible, summary:focus-visible{outline:3px solid var(--teal); outline-offset:3px;}
   @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
   .cur{animation:blink 1.1s steps(1) infinite;}
   @media (prefers-reduced-motion:reduce){ .cur{animation:none;} html{scroll-behavior:auto;} }
-  a:focus-visible, summary:focus-visible{outline:2px solid var(--up); outline-offset:3px;}
-  .dark{background:var(--slate); color:var(--white);}
-  .gridbg{background-color:var(--slate); background-image:linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size:56px 56px; background-position:-1px -1px;}
 
-  /* top bar */
-  .bar{position:sticky; top:0; z-index:40; background:rgba(18,30,34,0.95); backdrop-filter:blur(6px); border-bottom:1px solid var(--edge);}
-  .bar .wrap{display:flex; align-items:center; justify-content:space-between; gap:20px; height:68px;}
-  .logo{display:inline-flex; align-items:baseline; font-family:var(--mono); font-size:20px; color:var(--white); text-decoration:none; white-space:nowrap;}
-  .logo .gt{color:var(--up); font-weight:700; margin-right:9px;} .logo b{font-weight:700;} .logo .us{color:var(--up); font-weight:700;}
-  .nav{display:flex; align-items:center; gap:28px; font-size:15px;}
-  .nav a{color:var(--on-dark); text-decoration:none; white-space:nowrap;} .nav a:hover{color:var(--white);}
-  .nav a.cta{color:var(--slate); background:var(--up); padding:10px 18px; border-radius:6px; font-weight:600;}
-  .nav a.cta:hover{background:#4ad6c9;}
-  @media (max-width:860px){ .nav a.hide{display:none;} }
-  @media (max-width:420px){ .logo{font-size:18px;} .nav a.cta{padding:9px 14px; font-size:14px;} }
+  .btn{display:inline-flex; align-items:center; gap:8px; font-weight:500; font-size:16px; text-decoration:none; padding:15px 26px; border-radius:999px; transition:background .15s, box-shadow .15s, transform .15s;}
+  .btn-primary{background:var(--teal-deep); color:var(--white);}
+  .btn-primary:hover{background:#095c55; transform:translateY(-1px);}
+  .btn-outline{color:var(--slate); box-shadow:inset 0 0 0 2px var(--slate);}
+  .btn-outline:hover{background:var(--slate); color:var(--white);}
+  .btn-bright{background:var(--teal); color:var(--slate);}
+  .btn-bright:hover{background:#4ad6c9;}
+  .btn-ghost-dark{color:var(--white); box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);}
+  .btn-ghost-dark:hover{box-shadow:inset 0 0 0 2px var(--teal);}
+
+  /* utility bar */
+  .util{background:var(--slate); color:var(--on-dark); font-size:14px;}
+  .util .wrap{display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:40px; flex-wrap:wrap;}
+  .util a{color:var(--on-dark); text-decoration:none;} .util a:hover{color:var(--white);}
+  .util .links{display:flex; gap:22px;}
+  @media (max-width:640px){ .util .hide-sm{display:none;} }
+
+  /* header */
+  header.site{position:sticky; top:0; z-index:40; background:rgba(255,255,255,.97); backdrop-filter:blur(6px); border-bottom:1px solid var(--line);}
+  header.site .wrap{display:flex; align-items:center; justify-content:space-between; gap:20px; height:76px;}
+  .logo{display:inline-flex; align-items:baseline; font-family:var(--mono); font-size:21px; color:var(--slate); text-decoration:none; white-space:nowrap;}
+  .logo .gt{color:var(--teal-deep); font-weight:700; margin-right:9px;} .logo b{font-weight:700;} .logo .us{color:var(--teal-deep); font-weight:700;}
+  nav.main{display:flex; align-items:center; gap:30px; font-size:16px; font-weight:500;}
+  nav.main a{text-decoration:none; color:var(--slate);} nav.main a:hover{color:var(--teal-deep);}
+  nav.main .btn{padding:11px 20px; font-size:15px; color:var(--white);}
+  nav.main .btn:hover{color:var(--white);}
+  @media (max-width:900px){ nav.main a.hide{display:none;} }
+  @media (max-width:420px){ .logo{font-size:18px;} nav.main .btn{padding:10px 16px;} }
 
   /* hero */
-  .hero .wrap{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,0.8fr); gap:64px; align-items:center; padding-top:96px; padding-bottom:88px;}
-  @media (max-width:980px){ .hero .wrap{grid-template-columns:1fr; gap:48px; padding-top:60px; padding-bottom:64px;} }
-  .hero h1{font-size:clamp(46px, 6.4vw, 92px); margin:22px 0 26px;}
-  .hero h1 .up{color:var(--up);}
-  .hero .lede{max-width:580px; font-size:20px; color:var(--on-dark);}
-  .btns{display:flex; flex-wrap:wrap; gap:14px; margin-top:36px;}
-  .btn{display:inline-flex; align-items:center; gap:10px; font-weight:600; font-size:16px; text-decoration:none; padding:16px 24px; border-radius:6px;}
-  .btn.primary{background:var(--up); color:var(--slate);} .btn.primary:hover{background:#4ad6c9;}
-  .btn.ghost{color:var(--white); box-shadow:inset 0 0 0 1px var(--edge);} .btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--up);}
-  .trust{display:flex; flex-wrap:wrap; gap:10px 28px; margin-top:40px; font-size:15px; color:var(--on-dark);}
-  .trust span{display:flex; align-items:center; gap:9px;}
-  .trust span::before{content:''; width:8px; height:8px; border-radius:50%; background:var(--up);}
+  .hero{background:linear-gradient(180deg, var(--mist) 0%, var(--white) 100%);}
+  .hero .wrap{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr); gap:56px; align-items:center; padding-top:80px; padding-bottom:80px;}
+  @media (max-width:960px){ .hero .wrap{grid-template-columns:1fr; padding-top:56px; padding-bottom:56px;} }
+  .hero h1{font-size:clamp(40px, 5.2vw, 64px);}
+  .hero h1 span{color:var(--teal-deep);}
+  .hero p.sub{margin-top:22px;}
+  .hero .btns{display:flex; flex-wrap:wrap; gap:14px; margin-top:32px;}
+  .ticks{list-style:none; display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:32px; font-size:15px; color:var(--ink);}
+  .ticks li{display:flex; align-items:center; gap:8px;}
+  .ticks li::before{content:''; width:20px; height:20px; border-radius:50%; background:var(--teal-tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%230B6E66' stroke-width='2.2'/%3E%3C/svg%3E") center/20px no-repeat;}
 
-  /* "sound familiar" card */
-  .pains{background:#0C1518; border:1px solid var(--edge); border-radius:12px; overflow:hidden; box-shadow:0 30px 80px -30px rgba(0,0,0,0.7);}
-  .pains-head{display:flex; justify-content:space-between; align-items:center; padding:13px 20px; border-bottom:1px solid var(--edge); font-family:var(--mono); font-size:12px; color:var(--dim);}
-  .pains-head .live{display:flex; align-items:center; gap:8px; color:var(--up);}
-  .pains-head .live::before{content:''; width:7px; height:7px; border-radius:50%; background:var(--up); box-shadow:0 0 0 3px rgba(46,196,182,0.18);}
-  .pains h2{font-family:var(--wide); font-stretch:110%; font-weight:800; font-size:24px; letter-spacing:-0.01em; padding:22px 22px 6px;}
-  .pains ul{list-style:none; padding:8px 22px 6px;}
-  .pains li{display:flex; gap:14px; padding:13px 0; border-bottom:1px solid #1E2E33; font-size:16px; color:var(--on-dark); line-height:1.45;}
+  .pains{background:var(--slate); color:var(--white); border-radius:18px; padding:32px; box-shadow:0 30px 60px -30px rgba(18,30,34,.45);}
+  .pains .tag{font-family:var(--mono); font-size:13px; color:var(--teal);}
+  .pains h2{font-size:28px; margin:10px 0 14px;}
+  .pains ul{list-style:none;}
+  .pains li{display:flex; gap:14px; padding:13px 0; border-bottom:1px solid var(--edge); color:var(--on-dark); line-height:1.45; font-size:16px;}
   .pains li:last-child{border-bottom:0;}
-  .pains li::before{content:'!'; flex:0 0 22px; height:22px; border-radius:50%; background:rgba(242,165,65,0.14); color:#F2A541; font-family:var(--mono); font-weight:700; font-size:12px; display:flex; align-items:center; justify-content:center; margin-top:1px;}
-  .pains .foot{padding:16px 22px 22px; font-size:15px; color:var(--white); font-weight:500;}
-  .pains .foot b{color:var(--up);}
+  .pains li::before{content:'!'; flex:0 0 24px; height:24px; border-radius:50%; background:rgba(242,165,65,.16); color:#F2A541; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center;}
+  .pains .foot{margin-top:18px; font-weight:500;}
+  .pains .foot a{color:var(--teal);}
 
-  /* sections */
-  section.sec{padding:120px 0;}
-  @media (max-width:700px){ section.sec{padding:80px 0;} }
-  .sec-head{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr); gap:40px; align-items:end; margin-bottom:56px;}
-  @media (max-width:860px){ .sec-head{grid-template-columns:1fr; gap:18px;} }
-  .sec-head h2{font-size:clamp(38px, 5vw, 68px); margin-top:16px;}
-  .sec-head p{color:var(--ink-2); max-width:460px; font-size:18px;}
+  /* tech strip */
+  .tech{border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--white);}
+  .tech .wrap{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px 44px; padding-top:28px; padding-bottom:28px;}
+  .tech p{font-size:14px; color:var(--muted); font-weight:500;}
+  .tech span{font-size:19px; font-weight:700; color:#6F7F82; letter-spacing:-0.01em;}
+
+  section.block{padding:104px 0;}
+  @media (max-width:700px){ section.block{padding:72px 0;} }
+  .tint{background:var(--mist-2);}
+
+  /* intro + facts */
+  .facts{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:24px; margin-top:56px;}
+  @media (max-width:860px){ .facts{grid-template-columns:1fr;} }
+  .fact{background:var(--white); border:1px solid var(--line); border-radius:var(--r); padding:34px 30px; text-align:center;}
+  .fact .num{display:block; font-size:52px; font-weight:700; color:var(--teal-deep); letter-spacing:-0.02em; line-height:1;}
+  .fact h3{font-size:19px; margin:14px 0 8px;}
+  .fact p{color:var(--ink); font-size:16px;}
 
   /* services */
-  .cards{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:24px;}
-  @media (max-width:960px){ .cards{grid-template-columns:1fr;} }
-  .card{background:var(--white); border:1px solid var(--line); border-radius:14px; padding:34px 32px; display:flex; flex-direction:column; gap:16px;}
-  .card .icon{width:52px; height:52px; border-radius:12px; background:var(--slate); display:flex; align-items:center; justify-content:center;}
-  .card h3{font-family:var(--wide); font-stretch:112%; font-weight:800; font-size:28px; letter-spacing:-0.02em; line-height:1.05;}
-  .card .sum{color:var(--ink-2); font-size:17px;}
-  .card .helps{font-size:13px; font-family:var(--mono); text-transform:uppercase; letter-spacing:0.06em; color:var(--up-deep); margin-top:6px;}
-  .card ul{list-style:none; display:flex; flex-direction:column; gap:10px;}
-  .card li{display:flex; gap:12px; font-size:16px; color:var(--slate); line-height:1.45;}
-  .card li::before{content:''; flex:0 0 18px; height:18px; margin-top:2px; border-radius:50%; background:var(--up-tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%230B6E66' stroke-width='2'/%3E%3C/svg%3E") center/18px no-repeat;}
-  .note{margin-top:28px; font-size:15px; color:var(--ink-2);}
+  .tiles{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:24px; margin-top:56px; text-align:left;}
+  @media (max-width:960px){ .tiles{grid-template-columns:repeat(2, minmax(0,1fr));} }
+  @media (max-width:620px){ .tiles{grid-template-columns:1fr;} }
+  .tile{background:var(--white); border:1px solid var(--line); border-radius:var(--r); padding:32px 28px; display:flex; flex-direction:column; gap:14px; transition:box-shadow .2s, transform .2s, border-color .2s;}
+  .tile:hover{box-shadow:0 18px 40px -22px rgba(18,30,34,.35); transform:translateY(-2px); border-color:#c6d2d0;}
+  .tile .ic{width:56px; height:56px; border-radius:14px; background:var(--teal-tint); display:flex; align-items:center; justify-content:center;}
+  .tile h3{font-size:22px;}
+  .tile p{color:var(--ink); font-size:16px; flex:1;}
+  .tile a.more{font-weight:500; color:var(--teal-deep); text-decoration:none; font-size:15px;}
+  .tile a.more:hover{text-decoration:underline;}
 
-  /* why me / about */
-  .about{background:var(--white);}
-  .about-grid{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr); gap:72px; align-items:start;}
-  @media (max-width:960px){ .about-grid{grid-template-columns:1fr; gap:44px;} }
-  .about-copy h2{font-size:clamp(38px, 4.6vw, 62px); margin:16px 0 28px;}
-  .about-copy p{color:var(--ink-2); font-size:18px; margin-bottom:18px; max-width:560px;}
-  .about-copy p.big{font-size:22px; color:var(--slate); line-height:1.45;}
-  .facts{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px;}
-  @media (max-width:520px){ .facts{grid-template-columns:1fr;} }
-  .fact{border:1px solid var(--line); border-radius:12px; padding:24px;}
-  .fact .big{display:block; font-family:var(--wide); font-stretch:120%; font-weight:800; font-size:40px; letter-spacing:-0.03em; line-height:1; margin-bottom:10px;}
-  .fact .big.sm{font-size:24px; line-height:1.15;}
-  .fact p{font-size:15px; color:var(--ink-2);}
-  .fact.wide{grid-column:1 / -1; background:var(--slate); color:var(--white); border-color:var(--slate);}
-  .fact.wide p{color:var(--on-dark);}
-  .fact.wide .tools{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
-  .fact.wide .tools span{font-family:var(--mono); font-size:13px; padding:6px 10px; border:1px solid var(--edge); border-radius:4px; color:var(--white);}
+  /* cta band */
+  .band{background:var(--slate); color:var(--white);}
+  .band .wrap{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:28px; padding-top:64px; padding-bottom:64px;}
+  .band h2{font-size:clamp(28px, 3.2vw, 40px);}
+  .band h2 span{color:var(--teal);}
+  .band p{color:var(--on-dark); margin-top:10px; font-size:18px;}
+  .band .btns{display:flex; flex-wrap:wrap; gap:14px;}
 
-  /* process */
-  .steps{list-style:none; position:relative; display:grid; grid-template-columns:repeat(4, minmax(0,1fr));}
-  .steps::before{content:''; position:absolute; left:0; right:0; top:27px; height:2px; background:repeating-linear-gradient(90deg, var(--slate) 0 8px, transparent 8px 14px);}
-  .steps li{position:relative; padding-right:32px;}
-  .steps .n{position:relative; z-index:1; display:inline-flex; align-items:center; justify-content:center; width:56px; height:56px; border-radius:50%; background:var(--slate); color:var(--up); font-family:var(--mono); font-weight:700; font-size:16px; box-shadow:0 0 0 8px var(--paper);}
-  .steps li:last-child .n{background:var(--up); color:var(--slate);}
-  .steps h3{font-family:var(--wide); font-stretch:112%; font-weight:800; font-size:28px; letter-spacing:-0.02em; line-height:1.05; margin:26px 0 12px;}
-  .steps p{color:var(--ink-2); font-size:16px;}
-  @media (max-width:900px){
-    .steps{grid-template-columns:1fr; gap:36px;}
-    .steps::before{left:27px; right:auto; top:0; bottom:0; width:2px; height:auto; background:repeating-linear-gradient(180deg, var(--slate) 0 8px, transparent 8px 14px);}
-    .steps li{padding-left:84px; padding-right:0;}
-    .steps .n{position:absolute; left:0; top:0;}
-    .steps h3{margin-top:10px;}
-  }
+  /* steps */
+  .steps{list-style:none; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:24px; margin-top:56px; counter-reset:s; text-align:left;}
+  @media (max-width:960px){ .steps{grid-template-columns:repeat(2, minmax(0,1fr));} }
+  @media (max-width:560px){ .steps{grid-template-columns:1fr;} }
+  .steps li{background:var(--white); border:1px solid var(--line); border-radius:var(--r); padding:30px 26px; counter-increment:s;}
+  .steps li::before{content:counter(s); display:flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%; background:var(--slate); color:var(--teal); font-weight:700; font-size:18px; margin-bottom:18px;}
+  .steps h3{font-size:20px; margin-bottom:8px;}
+  .steps p{color:var(--ink); font-size:16px;}
+
+  /* ways to work */
+  .ways{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:24px; margin-top:56px; text-align:left;}
+  @media (max-width:960px){ .ways{grid-template-columns:1fr;} }
+  .way{border:1px solid var(--line); border-radius:var(--r); padding:36px 32px; display:flex; flex-direction:column; gap:14px; background:var(--white);}
+  .way.feature{background:var(--slate); color:var(--white); border-color:var(--slate);}
+  .way .label{font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--teal-deep);}
+  .way.feature .label{color:var(--teal);}
+  .way h3{font-size:26px;}
+  .way p{color:var(--ink); font-size:16px;}
+  .way.feature p{color:var(--on-dark);}
+  .way ul{list-style:none; display:flex; flex-direction:column; gap:10px; margin:6px 0 10px; flex:1;}
+  .way li{display:flex; gap:10px; font-size:16px;}
+  .way li::before{content:'✓'; color:var(--teal-deep); font-weight:700;}
+  .way.feature li::before{color:var(--teal);}
+  .way .btn{align-self:flex-start;}
 
   /* faq */
-  .faq{background:var(--white);}
-  .faq-grid{display:grid; grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr); gap:64px;}
-  @media (max-width:900px){ .faq-grid{grid-template-columns:1fr; gap:32px;} }
-  .faq h2{font-size:clamp(38px, 4.6vw, 60px); margin-top:16px;}
+  .faq-grid{display:grid; grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr); gap:64px; align-items:start;}
+  @media (max-width:900px){ .faq-grid{grid-template-columns:1fr; gap:28px;} }
   details{border-bottom:1px solid var(--line);}
   details:first-child{border-top:1px solid var(--line);}
-  summary{list-style:none; cursor:pointer; display:flex; justify-content:space-between; gap:20px; padding:24px 0; font-weight:600; font-size:19px;}
+  summary{list-style:none; cursor:pointer; display:flex; justify-content:space-between; gap:20px; padding:22px 0; font-weight:500; font-size:19px;}
   summary::-webkit-details-marker{display:none;}
-  summary::after{content:'+'; font-family:var(--mono); font-size:22px; color:var(--up-deep); line-height:1;}
+  summary::after{content:'+'; font-size:26px; line-height:1; color:var(--teal-deep);}
   details[open] summary::after{content:'–';}
-  details p{padding:0 0 24px; color:var(--ink-2); max-width:640px;}
+  details p{padding:0 0 22px; color:var(--ink); max-width:640px;}
 
-  /* contact */
-  .contact{padding:120px 0 0;}
-  .contact h2{font-size:clamp(46px, 6.6vw, 96px); max-width:1000px; margin-top:18px;}
-  .contact .lede{color:var(--on-dark); font-size:20px; max-width:620px; margin:28px 0 44px;}
-  .mail{display:inline-block; font-family:var(--wide); font-stretch:110%; font-weight:700; font-size:clamp(24px, 3.4vw, 44px); letter-spacing:-0.02em; color:var(--white); text-decoration:none; border-bottom:4px solid var(--up); padding-bottom:6px; overflow-wrap:anywhere;}
-  .mail:hover{color:var(--up);}
-  .socials{display:flex; flex-wrap:wrap; gap:28px; margin-top:44px; font-size:15px;}
-  .socials a{color:var(--on-dark); text-decoration:none;} .socials a:hover{color:var(--white);}
-  .socials a::before{content:'↗ '; color:var(--up);}
-  footer{margin-top:120px; border-top:1px solid var(--edge);}
-  footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-top:26px; padding-bottom:30px; font-family:var(--mono); font-size:13px; color:var(--dim);}
+  /* closing */
+  .closing{background:var(--slate); color:var(--white); text-align:center;}
+  .closing .wrap{padding-top:104px; padding-bottom:104px;}
+  .closing h2{font-size:clamp(34px, 4.6vw, 56px); max-width:820px; margin:0 auto;}
+  .closing h2 span{color:var(--teal);}
+  .closing p.lede{color:var(--on-dark); font-size:19px; max-width:620px; margin:20px auto 36px;}
+  .closing .btns{display:flex; flex-wrap:wrap; gap:14px; justify-content:center;}
+
+  /* footer */
+  footer{background:#0D171A; color:var(--on-dark); font-size:15px;}
+  footer .cols{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-top:64px; padding-bottom:48px;}
+  @media (max-width:860px){ footer .cols{grid-template-columns:1fr 1fr;} }
+  @media (max-width:520px){ footer .cols{grid-template-columns:1fr;} }
+  footer .logo{color:var(--white);} footer .logo .gt, footer .logo .us{color:var(--teal);}
+  footer h4{color:var(--white); font-size:15px; margin-bottom:14px;}
+  footer ul{list-style:none; display:flex; flex-direction:column; gap:10px;}
+  footer a{color:var(--on-dark); text-decoration:none;} footer a:hover{color:var(--white);}
+  footer .about{margin-top:16px; max-width:300px; color:#93A6AA;}
+  footer .legal{border-top:1px solid var(--edge);}
+  footer .legal .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-top:22px; padding-bottom:26px; font-size:14px; color:#93A6AA;}
 </style>
 </head>
 <body>
 
-<header class="bar">
+<div class="util">
   <div class="wrap">
-    <a href="#top" class="logo" aria-label="Craig Mutoko — back to top"><span class="gt">&gt;</span><span>craig</span><b>mutoko</b><span class="us cur" aria-hidden="true">_</span></a>
-    <nav class="nav" aria-label="Main">
+    <span>IT support for UK businesses · London-based, on-site &amp; remote</span>
+    <span class="links"><a href="mailto:hello@craigmutoko.co.uk">hello@craigmutoko.co.uk</a><a class="hide-sm" href="https://uk.linkedin.com/in/craigmutoko" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Craig Mutoko — home"><span class="gt">&gt;</span><span>craig</span><b>mutoko</b><span class="us cur" aria-hidden="true">_</span></a>
+    <nav class="main" aria-label="Main">
       <a href="#services" class="hide">Services</a>
-      <a href="#about" class="hide">About</a>
       <a href="#how" class="hide">How it works</a>
+      <a href="#ways" class="hide">Ways to work</a>
       <a href="#faq" class="hide">FAQ</a>
-      <a href="#contact" class="cta">Get in touch</a>
+      <a href="#contact" class="btn btn-primary">Get in touch</a>
     </nav>
   </div>
 </header>
 
-<main>
-<!-- HERO -->
-<section class="hero gridbg dark" id="top">
+<main id="top">
+<section class="hero">
   <div class="wrap">
     <div>
-      <p class="kicker">IT support for UK businesses · London</p>
-      <h1 class="display">IT that keeps your business <span class="up">running.</span></h1>
-      <p class="lede">I look after your network, servers, Microsoft 365 and Azure, fixing problems fast and making sure they don’t come back. Straight answers, no jargon.</p>
+      <p class="eyebrow">IT support for small businesses</p>
+      <h1>IT that keeps your business <span>running.</span></h1>
+      <p class="sub">Friendly, reliable support for your network, servers, Microsoft 365 and Azure, from an engineer with over ten years in enterprise IT. Problems fixed quickly, and the right changes made so they don’t come back.</p>
       <div class="btns">
-        <a href="#contact" class="btn primary">Book a free chat →</a>
-        <a href="#services" class="btn ghost">What I can help with</a>
+        <a href="#contact" class="btn btn-primary">Let’s talk →</a>
+        <a href="#services" class="btn btn-outline">See how I can help</a>
       </div>
-      <div class="trust">
-        <span>10+ years in enterprise IT</span>
-        <span>London-based, on-site or remote</span>
-        <span>Projects or monthly support</span>
-      </div>
+      <ul class="ticks">
+        <li>Free first chat</li>
+        <li>Clear, fixed quotes</li>
+        <li>No long contracts</li>
+      </ul>
     </div>
-
     <aside class="pains" aria-labelledby="pains-title">
-      <div class="pains-head"><span>&gt; craigmutoko_</span><span class="live">here to help</span></div>
+      <p class="tag">&gt; craigmutoko_</p>
       <h2 id="pains-title">Sound familiar?</h2>
       <ul>
         <li>The Wi-Fi keeps dropping and nobody knows why.</li>
         <li>Only one person knows how everything is set up.</li>
         <li>You’re not sure your backups would actually work.</li>
-        <li>The Azure or Microsoft bill keeps creeping up.</li>
+        <li>The Microsoft or Azure bill keeps creeping up.</li>
         <li>You’re moving office and need it all working on day one.</li>
       </ul>
-      <p class="foot">These are exactly the problems I fix. <b>→</b></p>
+      <p class="foot">These are exactly the problems I fix. <a href="#contact">Let’s talk →</a></p>
     </aside>
   </div>
 </section>
 
-<!-- SERVICES -->
-<section class="sec" id="services">
+<div class="tech" aria-label="Technology I work with">
   <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <p class="kicker">Services</p>
-        <h2 class="display">Three things, done properly.</h2>
-      </div>
-      <p>Book me for a one-off project, or have me look after all three as your ongoing IT support.</p>
-    </div>
-
-    <div class="cards">
-      <article class="card">
-        <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#2EC4B6" stroke-width="2"><rect x="3" y="4" width="20" height="7" rx="1.5"/><rect x="3" y="15" width="20" height="7" rx="1.5"/><path d="M7 7.5h.01M7 18.5h.01"/></svg></div>
-        <h3>Servers &amp; IT support</h3>
-        <p class="sum">Keeping your computers, servers, backups and Microsoft 365 healthy, up to date and properly documented.</p>
-        <p class="helps">Helps when</p>
-        <ul>
-          <li>Things are slow, flaky or out of date</li>
-          <li>You need to know your backups work</li>
-          <li>New starters need setting up quickly</li>
-        </ul>
-      </article>
-      <article class="card">
-        <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#2EC4B6" stroke-width="2"><circle cx="13" cy="5" r="2.5"/><circle cx="5" cy="21" r="2.5"/><circle cx="21" cy="21" r="2.5"/><path d="M13 7.5v6M13 13.5L6.5 19M13 13.5l6.5 5.5"/></svg></div>
-        <h3>Network &amp; Wi-Fi</h3>
-        <p class="sum">Fast, secure, reliable connections across your office, from the broadband line to the firewall to the Wi-Fi.</p>
-        <p class="helps">Helps when</p>
-        <ul>
-          <li>The Wi-Fi or internet keeps dropping</li>
-          <li>You’re moving or expanding your office</li>
-          <li>Staff need secure remote access</li>
-        </ul>
-      </article>
-      <article class="card">
-        <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#2EC4B6" stroke-width="2"><path d="M8 20h11a5 5 0 0 0 .6-9.96A7 7 0 0 0 6.2 12.1 4 4 0 0 0 8 20z"/></svg></div>
-        <h3>Microsoft Azure</h3>
-        <p class="sum">Day-to-day support for your Azure cloud: monitoring, security and keeping costs under control. Moving to Azure too, with a plan to roll back if needed.</p>
-        <p class="helps">Helps when</p>
-        <ul>
-          <li>Your cloud bill keeps going up</li>
-          <li>You want to move servers to the cloud</li>
-          <li>Nobody’s really looking after Azure</li>
-        </ul>
-      </article>
-    </div>
-    <p class="note">Using AWS? Support for Amazon Web Services is coming later.</p>
+    <p>Technology I work with</p>
+    <span>Microsoft 365</span><span>Microsoft Azure</span><span>Windows Server</span><span>Cisco</span><span>Firewalls &amp; VPNs</span>
   </div>
-</section>
+</div>
 
-<!-- ABOUT -->
-<section class="sec about" id="about">
-  <div class="wrap about-grid">
-    <div class="about-copy">
-      <p class="kicker">About me</p>
-      <h2 class="display">An experienced engineer, without the big-agency price tag.</h2>
-      <p class="big">I’m Craig, a London-based infrastructure engineer. I’ve spent more than ten years keeping offices and their users working inside enterprise IT teams.</p>
-      <p>I now bring that experience to smaller organisations that don’t have an IT infrastructure team of their own, or whose team needs an extra pair of hands.</p>
-      <p>You deal with me directly. I’ll explain things in plain English, tell you honestly what needs doing (and what doesn’t), and leave everything documented so you’re never dependent on one person.</p>
-    </div>
+<section class="block">
+  <div class="wrap center">
+    <p class="eyebrow">How I can help</p>
+    <h2>Enterprise-grade know-how, without the big-agency overheads.</h2>
+    <p class="sub">I spent more than ten years keeping offices and their users working inside enterprise IT teams. Now I bring that experience to smaller organisations that don’t have an infrastructure team of their own, or whose team needs an extra pair of hands.</p>
     <div class="facts">
-      <div class="fact"><span class="big">10+</span><p>years in enterprise IT</p></div>
-      <div class="fact"><span class="big sm">London</span><p>On-site across London, remote anywhere in the UK</p></div>
-      <div class="fact"><span class="big sm">Direct</span><p>You talk to the engineer doing the work, not an account manager</p></div>
-      <div class="fact"><span class="big sm">Flexible</span><p>One-off projects or ongoing monthly support</p></div>
-      <div class="fact wide">
-        <p>Technology I work with</p>
-        <div class="tools"><span>Microsoft 365</span><span>Microsoft Azure</span><span>Windows Server</span><span>Cisco</span><span>Firewalls &amp; VPNs</span><span>Wi-Fi</span></div>
-      </div>
+      <div class="fact"><span class="num">10+</span><h3>Years in enterprise IT</h3><p>Real-world experience across networks, servers and the cloud.</p></div>
+      <div class="fact"><span class="num">1</span><h3>Point of contact</h3><p>You talk to the engineer doing the work, not an account manager.</p></div>
+      <div class="fact"><span class="num">£0</span><h3>To get started</h3><p>A free, no-obligation chat about what you need.</p></div>
     </div>
   </div>
 </section>
 
-<!-- HOW IT WORKS -->
-<section class="sec" id="how">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <p class="kicker">How it works</p>
-        <h2 class="display">From “something’s not right” to sorted.</h2>
-      </div>
-      <p>No long contracts to start. We begin with a conversation and a look at what you have.</p>
+<section class="block tint" id="services">
+  <div class="wrap center">
+    <p class="eyebrow">What I offer</p>
+    <h2>Everything your office IT needs, in one place.</h2>
+    <p class="sub">Book me for a single project, or have me look after it all as your ongoing IT support.</p>
+    <div class="tiles">
+      <article class="tile">
+        <div class="ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 26 26" fill="none" stroke="#0B6E66" stroke-width="2"><circle cx="13" cy="5" r="2.5"/><circle cx="5" cy="21" r="2.5"/><circle cx="21" cy="21" r="2.5"/><path d="M13 7.5v6M13 13.5L6.5 19M13 13.5l6.5 5.5"/></svg></div>
+        <h3>Network &amp; Wi-Fi</h3>
+        <p>Fast, secure connections across your office, from the broadband line and firewall to Wi-Fi in every room. Fault-finding when it drops, and solid design when you grow.</p>
+        <a class="more" href="#contact">Ask about your network →</a>
+      </article>
+      <article class="tile">
+        <div class="ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 26 26" fill="none" stroke="#0B6E66" stroke-width="2"><rect x="3" y="4" width="20" height="7" rx="1.5"/><rect x="3" y="15" width="20" height="7" rx="1.5"/><path d="M7 7.5h.01M7 18.5h.01"/></svg></div>
+        <h3>Servers &amp; IT support</h3>
+        <p>Servers, laptops and desktops kept healthy, patched and documented. Day-to-day help for your team when something isn’t working.</p>
+        <a class="more" href="#contact">Get support →</a>
+      </article>
+      <article class="tile">
+        <div class="ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 26 26" fill="none" stroke="#0B6E66" stroke-width="2"><path d="M8 20h11a5 5 0 0 0 .6-9.96A7 7 0 0 0 6.2 12.1 4 4 0 0 0 8 20z"/></svg></div>
+        <h3>Microsoft Azure</h3>
+        <p>Monitoring, security and cost control for your Azure cloud. Moving servers to Azure too, always with a plan to roll back if needed.</p>
+        <a class="more" href="#contact">Talk about Azure →</a>
+      </article>
+      <article class="tile">
+        <div class="ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 26 26" fill="none" stroke="#0B6E66" stroke-width="2"><rect x="3" y="5" width="20" height="14" rx="2"/><path d="M3 9l10 6 10-6"/></svg></div>
+        <h3>Microsoft 365</h3>
+        <p>Email, Teams, OneDrive and SharePoint set up properly and kept secure, with new starters and leavers handled quickly.</p>
+        <a class="more" href="#contact">Sort out Microsoft 365 →</a>
+      </article>
+      <article class="tile">
+        <div class="ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 26 26" fill="none" stroke="#0B6E66" stroke-width="2"><path d="M13 3l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3z"/><path d="M9 13l3 3 5-6"/></svg></div>
+        <h3>Backup &amp; security</h3>
+        <p>Backups that are checked, not just assumed, plus sensible security basics so a lost laptop or a bad email isn’t a disaster.</p>
+        <a class="more" href="#contact">Check your backups →</a>
+      </article>
+      <article class="tile">
+        <div class="ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 26 26" fill="none" stroke="#0B6E66" stroke-width="2"><path d="M4 22V9l9-5 9 5v13"/><path d="M9 22v-7h8v7"/></svg></div>
+        <h3>Office moves &amp; projects</h3>
+        <p>Moving, expanding or refreshing equipment? I plan it, set it up and make sure everything works when your team walks in.</p>
+        <a class="more" href="#contact">Plan a project →</a>
+      </article>
     </div>
+  </div>
+</section>
+
+<section class="band" aria-label="Get in touch">
+  <div class="wrap">
+    <div>
+      <h2>Let’s keep your business <span>running.</span></h2>
+      <p>Tell me what’s going on. A short, free chat is usually enough to know whether I can help.</p>
+    </div>
+    <div class="btns">
+      <a href="#contact" class="btn btn-bright">Book a free chat →</a>
+      <a href="mailto:hello@craigmutoko.co.uk" class="btn btn-ghost-dark">Email me</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="wrap center">
+    <p class="eyebrow">How it works</p>
+    <h2>From “something’s not right” to sorted.</h2>
     <ol class="steps">
-      <li><span class="n">01</span><h3>Chat</h3><p>A free, no-obligation call about what’s going wrong or what you’re planning.</p></li>
-      <li><span class="n">02</span><h3>Check</h3><p>I look at your setup and tell you, in plain English, what needs doing and what it will cost.</p></li>
-      <li><span class="n">03</span><h3>Fix</h3><p>Urgent problems first, then the changes that stop them coming back.</p></li>
-      <li><span class="n">04</span><h3>Look after</h3><p>Ongoing support if you want it, with everything written down.</p></li>
+      <li><h3>Chat</h3><p>A free, no-obligation call about what’s going wrong or what you’re planning.</p></li>
+      <li><h3>Check</h3><p>I look at your setup and explain, in plain English, what needs doing and what it will cost.</p></li>
+      <li><h3>Fix</h3><p>Urgent problems first, then the changes that stop them coming back.</p></li>
+      <li><h3>Look after</h3><p>Ongoing support if you want it, with everything written down.</p></li>
     </ol>
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="sec faq" id="faq">
+<section class="block tint" id="ways">
+  <div class="wrap center">
+    <p class="eyebrow">Ways to work together</p>
+    <h2>Support that fits how you work.</h2>
+    <div class="ways">
+      <div class="way">
+        <span class="label">One-off</span>
+        <h3>Projects</h3>
+        <p>A clear piece of work with a fixed quote agreed up front.</p>
+        <ul><li>Office moves and set-ups</li><li>Wi-Fi and network upgrades</li><li>Moving to Microsoft 365 or Azure</li></ul>
+        <a href="#contact" class="btn btn-outline">Discuss a project</a>
+      </div>
+      <div class="way feature">
+        <span class="label">Ongoing</span>
+        <h3>Monthly support</h3>
+        <p>Your IT looked after month to month, for an agreed monthly price.</p>
+        <ul><li>Help for your team when they need it</li><li>Updates, monitoring and backup checks</li><li>Everything documented</li></ul>
+        <a href="#contact" class="btn btn-bright">Get a monthly quote</a>
+      </div>
+      <div class="way">
+        <span class="label">Alongside your team</span>
+        <h3>Extra hands</h3>
+        <p>Already have an IT person? I can support them with infrastructure and networking know-how.</p>
+        <ul><li>Cover for projects and busy periods</li><li>Network and server expertise</li><li>Knowledge handed over, not hoarded</li></ul>
+        <a href="#contact" class="btn btn-outline">Let’s talk</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="faq">
   <div class="wrap faq-grid">
     <div>
-      <p class="kicker">Questions</p>
-      <h2 class="display">Good to know.</h2>
+      <p class="eyebrow">Questions</p>
+      <h2>Good to know.</h2>
+      <p class="sub">Can’t see your question? <a href="mailto:hello@craigmutoko.co.uk" style="color:var(--teal-deep)">Just ask.</a></p>
     </div>
     <div>
       <details><summary>Do you come on-site?</summary><p>Yes. I work on-site across London and remotely anywhere in the UK. A lot can be fixed remotely, which keeps costs down.</p></details>
       <details><summary>Do I have to sign up to ongoing support?</summary><p>No. You can book me for a single project, like an office move or fixing your Wi-Fi, or have me look after things month to month. Whatever suits you.</p></details>
-      <details><summary>We’re not on Azure. Can you still help?</summary><p>Yes. I support office networks, servers and Microsoft 365 whether or not you use the cloud, and I can help you decide if Azure makes sense for you.</p></details>
+      <details><summary>We’re not on Azure. Can you still help?</summary><p>Yes. I support office networks, servers and Microsoft 365 whether or not you use the cloud, and I can help you decide whether Azure makes sense for you.</p></details>
       <details><summary>We already have an IT person. Can you work with them?</summary><p>Absolutely. I often work alongside in-house staff to add infrastructure and networking know-how, or to take on a project they don’t have time for.</p></details>
       <details><summary>How much does it cost?</summary><p>It depends on what you need. After a free first chat I’ll give you a clear, fixed quote or a monthly price before any work starts. No surprises.</p></details>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section class="contact gridbg dark" id="contact">
+<section class="closing" id="contact">
   <div class="wrap">
-    <p class="kicker">Get in touch</p>
-    <h2 class="display">Let’s talk about your IT.</h2>
-    <p class="lede">Tell me what’s going on. A short, free conversation is usually enough to know whether I can help, and if I can’t, I’ll say so.</p>
-    <a class="mail" href="mailto:hello@craigmutoko.co.uk">hello@craigmutoko.co.uk</a>
-    <div class="socials">
-      <a href="https://uk.linkedin.com/in/craigmutoko" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://x.com/craigmutoko" target="_blank" rel="noopener">X</a>
-      <a href="https://instagram.com/craigmutoko" target="_blank" rel="noopener">Instagram</a>
+    <p class="eyebrow" style="color:var(--teal)">Get in touch</p>
+    <h2>Let’s work together to make your IT <span>just work.</span></h2>
+    <p class="lede">Tell me what’s going on. I’ll come back to you, and if I can’t help, I’ll say so.</p>
+    <div class="btns">
+      <a href="mailto:hello@craigmutoko.co.uk" class="btn btn-bright">hello@craigmutoko.co.uk</a>
+      <a href="https://uk.linkedin.com/in/craigmutoko" target="_blank" rel="noopener" class="btn btn-ghost-dark">Message me on LinkedIn</a>
     </div>
   </div>
-  <footer>
-    <div class="wrap">
-      <span>&gt; craigmutoko_ · IT infrastructure, network &amp; Azure support · London, UK</span>
-      <span>© 2026 Craig Mutoko</span>
-    </div>
-  </footer>
 </section>
 </main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <a href="#top" class="logo" aria-label="Craig Mutoko — back to top"><span class="gt">&gt;</span><span>craig</span><b>mutoko</b><span class="us">_</span></a>
+      <p class="about">IT infrastructure, network and Azure support for small and mid-sized UK businesses.</p>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul><li><a href="#services">Network &amp; Wi-Fi</a></li><li><a href="#services">Servers &amp; IT support</a></li><li><a href="#services">Microsoft Azure</a></li><li><a href="#services">Microsoft 365</a></li></ul>
+    </div>
+    <div>
+      <h4>Working together</h4>
+      <ul><li><a href="#how">How it works</a></li><li><a href="#ways">Projects &amp; monthly support</a></li><li><a href="#faq">FAQ</a></li></ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul><li><a href="mailto:hello@craigmutoko.co.uk">hello@craigmutoko.co.uk</a></li><li><a href="https://uk.linkedin.com/in/craigmutoko" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://x.com/craigmutoko" target="_blank" rel="noopener">X</a></li><li><a href="https://instagram.com/craigmutoko" target="_blank" rel="noopener">Instagram</a></li></ul>
+    </div>
+  </div>
+  <div class="legal">
+    <div class="wrap"><span>© 2026 Craig Mutoko · London, United Kingdom</span><span>AWS support coming soon</span></div>
+  </div>
+</footer>
 
 </body>
 </html>
