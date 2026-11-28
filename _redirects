@@ -1,0 +1,7 @@
+# Old service page addresses -> new ones (permanent)
+/azure-support/          /cloud-migration/          301
+/azure-support           /cloud-migration/          301
+/network-wifi-support/   /network-infrastructure/   301
+/network-wifi-support    /network-infrastructure/   301
+/microsoft-365-support/  /microsoft-365-migration/  301
+/microsoft-365-support   /microsoft-365-migration/  301
