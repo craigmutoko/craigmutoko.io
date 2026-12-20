@@ -27,9 +27,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/roboto-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<script src="/assets/js/site.js" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d9c19d2fddf645dabacf0d4e7414b8e2"}'></script>
 <style>
   :root{
     --slate:#121E22; --slate-2:#1B2A2F; --edge:#2C3F45;
@@ -229,6 +231,46 @@
   .case .tag{font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--teal-deep);}
   .about-grid{text-align:left; margin-top:8px;}
   .about-grid .prose p:first-of-type{margin-top:4px;}
+
+  /* header: menu button for small screens */
+  .hdr-r{display:flex; align-items:center; gap:30px;}
+  .hdr-r > .btn{padding:11px 20px; font-size:15px; color:var(--white); white-space:nowrap;}
+  .hdr-r > .btn:hover{color:var(--white);}
+  .menu-btn{display:none; align-items:center; background:none; border:0; box-shadow:inset 0 0 0 2px var(--slate); color:var(--slate); border-radius:999px; padding:9px 16px; font:500 15px var(--sans); cursor:pointer;}
+  .menu-btn:focus-visible{outline:3px solid var(--teal); outline-offset:3px;}
+  @media (max-width:1040px){
+    .hdr-r{gap:12px;}
+    .menu-btn{display:inline-flex;}
+    nav.main{display:none;}
+    header.site.open nav.main{display:flex; position:absolute; top:100%; left:0; right:0; flex-direction:column; align-items:stretch; gap:0; background:var(--white); padding:4px 24px 14px; border-bottom:1px solid var(--line); box-shadow:0 20px 30px -20px rgba(18,30,34,.3);}
+    header.site.open nav.main a.hide{display:block; padding:14px 0; border-bottom:1px solid var(--line);}
+    header.site.open nav.main a.hide:last-child{border-bottom:0;}
+  }
+  @media (max-width:420px){ .hdr-r{gap:8px;} .hdr-r > .btn{padding:9px 13px; font-size:14px;} .menu-btn{padding:8px 12px; font-size:14px;} }
+
+  /* contact form (on dark closing section) */
+  .contact-form{max-width:620px; margin:40px auto 0; text-align:left; display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .contact-form[hidden]{display:none;}
+  .contact-form label{display:flex; flex-direction:column; gap:6px; font-size:15px; color:var(--on-dark);}
+  .contact-form .full{grid-column:1 / -1;}
+  .contact-form input, .contact-form textarea{font:400 16px var(--sans); color:var(--slate); background:var(--white); border:0; border-radius:10px; padding:13px 14px;}
+  .contact-form textarea{min-height:140px; resize:vertical;}
+  .contact-form input:focus-visible, .contact-form textarea:focus-visible{outline:3px solid var(--teal); outline-offset:1px;}
+  .contact-form .hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
+  .contact-form .actions{grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:16px;}
+  .contact-form button{border:0; cursor:pointer; font-family:var(--sans);}
+  .contact-form .form-status{color:var(--on-dark); font-size:15px;}
+  .contact-form .note{grid-column:1 / -1; font-size:14px; color:#93A6AA;}
+  .contact-form .note a{color:var(--teal);}
+  @media (max-width:620px){ .contact-form{grid-template-columns:1fr;} }
+  .closing .or{color:#93A6AA; font-size:15px; margin-top:28px;}
+
+  /* simple text page */
+  .doc{max-width:760px;}
+  .doc h2{font-size:26px; margin:40px 0 12px;}
+  .doc p, .doc li{color:var(--ink); font-size:17px; margin-bottom:12px;}
+  .doc ul{padding-left:22px;}
+  .doc a{color:var(--teal-deep);}
 </style>
 <script type="application/ld+json">
 {
@@ -326,14 +368,17 @@
 <header class="site">
   <div class="wrap">
     <a href="/" class="logo" aria-label="Craig Mutoko, home page"><span class="gt">&gt;</span><span>craig</span><b>mutoko</b><span class="us cur" aria-hidden="true">_</span></a>
-    <nav class="main" aria-label="Main">
-      <a href="/#services" class="hide">Services</a>
-      <a href="/#work" class="hide">Projects</a>
-      <a href="/#about" class="hide">About</a>
-      <a href="/#faq" class="hide">FAQ</a>
-      <a href="/free-it-health-check/" class="hide">Free health check</a>
+    <div class="hdr-r">
+      <nav class="main" id="main-nav" aria-label="Main">
+        <a href="/#services" class="hide">Services</a>
+        <a href="/#work" class="hide">Projects</a>
+        <a href="/#about" class="hide">About</a>
+        <a href="/#faq" class="hide">FAQ</a>
+        <a href="/free-it-health-check/" class="hide">Free health check</a>
+      </nav>
       <a href="#contact" class="btn btn-primary">Get in touch</a>
-    </nav>
+      <button type="button" class="menu-btn" aria-controls="main-nav" aria-expanded="false">Menu</button>
+    </div>
   </div>
 </header>
 
@@ -404,6 +449,16 @@
       <a href="mailto:hello@craigmutoko.co.uk?subject=Network%20infrastructure%20enquiry" class="btn btn-bright">hello@craigmutoko.co.uk</a>
       <a href="https://uk.linkedin.com/in/craigmutoko" target="_blank" rel="noopener" class="btn btn-ghost-dark">Message me on LinkedIn</a>
     </div>
+    <form class="contact-form" hidden>
+      <label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+      <label class="full">Company (optional)<input name="company" autocomplete="organization" maxlength="150"></label>
+      <label class="full">What are you working on?<textarea name="message" required maxlength="5000"></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <input type="hidden" name="page" value="Network infrastructure enquiry">
+      <div class="actions"><button type="submit" class="btn btn-bright">Send message</button><span class="form-status" role="status" aria-live="polite"></span></div>
+      <p class="note">I’ll use your details only to reply to you. See the <a href="/privacy/">privacy notice</a>.</p>
+    </form>
   </div>
 </section>
 
@@ -428,7 +483,7 @@
     </div>
     <div>
       <h4>Working together</h4>
-      <ul><li><a href="/free-it-health-check/">Free IT health check</a></li><li><a href="/#work">Projects</a></li><li><a href="/#about">About</a></li><li><a href="/#ways">Projects, day rates &amp; support</a></li><li><a href="/#faq">FAQ</a></li></ul>
+      <ul><li><a href="/free-it-health-check/">Free IT health check</a></li><li><a href="/#work">Projects</a></li><li><a href="/#about">About</a></li><li><a href="/#ways">Projects, day rates &amp; support</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/privacy/">Privacy</a></li></ul>
     </div>
     <div>
       <h4>Contact</h4>

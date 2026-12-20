@@ -1,5 +1,18 @@
 {
   "name": "craigmutoko",
+  "main": "src/worker.js",
   "compatibility_date": "2026-01-26",
-  "assets": { "directory": "." }
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  // Plain settings for the contact form. Secrets (GRAPH_TENANT_ID, GRAPH_CLIENT_ID,
+  // GRAPH_CLIENT_SECRET) are set in the Cloudflare dashboard, not here.
+  "vars": {
+    "GRAPH_SENDER": "hello@craigmutoko.co.uk",
+    "CONTACT_TO": "hello@craigmutoko.co.uk"
+  },
+  "keep_vars": true,
+  "observability": { "enabled": true }
 }

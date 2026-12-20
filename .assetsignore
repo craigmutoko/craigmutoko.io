@@ -6,3 +6,4 @@ LICENSE.txt
 netlify.toml
 wrangler.jsonc
 assets/sass
+src
