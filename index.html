@@ -249,6 +249,8 @@
   }
   @media (max-width:420px){ .hdr-r{gap:8px;} .hdr-r > .btn{padding:9px 13px; font-size:14px;} .menu-btn{padding:8px 12px; font-size:14px;} }
 
+  @media (max-width:640px){ .util{display:none;} }
+
   /* contact form (on dark closing section) */
   .contact-form{max-width:620px; margin:40px auto 0; text-align:left; display:grid; grid-template-columns:1fr 1fr; gap:16px;}
   .contact-form[hidden]{display:none;}
@@ -492,7 +494,6 @@
     <div class="hdr-r">
       <nav class="main" id="main-nav" aria-label="Main">
         <a href="#services" class="hide">Services</a>
-        <a href="#work" class="hide">Projects</a>
         <a href="#about" class="hide">About</a>
         <a href="#faq" class="hide">FAQ</a>
         <a href="/free-it-health-check/" class="hide">Free health check</a>
@@ -601,32 +602,7 @@
   </div>
 </section>
 
-<section class="block" id="work">
-  <div class="wrap center">
-    <p class="eyebrow">Projects</p>
-    <h2>Selected projects</h2>
-    <p class="sub">A few projects from my contract and consulting work. Client names are left out.</p>
-    <div class="tiles">
-      <article class="tile case">
-        <p class="tag">Global manufacturer · 200 users</p>
-        <h3>Macs moved from JAMF to Intune</h3>
-        <p>Migrated 200 users’ Macs from JAMF to Microsoft Intune as part of a modern workplace programme. Alongside it, I registered devices in Entra ID and moved staff from SMS and phone-call sign-in codes to push notifications.</p>
-      </article>
-      <article class="tile case">
-        <p class="tag">Small business · around 70 Apple devices</p>
-        <h3>An Apple fleet under one system</h3>
-        <p>Designed, deployed and managed 35 Macs, around 30 iPhones and 5 iPads for a small business, using MDM so every device was set up and managed the same way. I supported them for two years.</p>
-      </article>
-      <article class="tile case">
-        <p class="tag">Financial services firm</p>
-        <h3>Core servers moved to Windows Server 2016</h3>
-        <p>As the firm’s dedicated onsite engineer, I migrated their DHCP, DNS and file servers from Windows Server 2012 R2 to 2016, alongside third-line support for the wider environment.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="block tint" id="about">
+<section class="block" id="about">
   <div class="wrap two about-grid">
     <div class="prose">
       <p class="eyebrow">About</p>
@@ -753,7 +729,7 @@
     </div>
     <div>
       <h4>Working together</h4>
-      <ul><li><a href="/free-it-health-check/">Free IT health check</a></li><li><a href="#work">Projects</a></li><li><a href="#about">About</a></li><li><a href="#ways">Projects, day rates &amp; support</a></li><li><a href="#faq">FAQ</a></li><li><a href="/privacy/">Privacy</a></li></ul>
+      <ul><li><a href="/free-it-health-check/">Free IT health check</a></li><li><a href="#about">About</a></li><li><a href="#ways">Projects, day rates &amp; support</a></li><li><a href="#faq">FAQ</a></li><li><a href="/privacy/">Privacy</a></li></ul>
     </div>
     <div>
       <h4>Contact</h4>
