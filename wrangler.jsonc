@@ -1,2 +1,5 @@
-// wrangler.jsonc
-"name": "craigmutoko",
+{
+  "name": "craigmutoko",
+  "compatibility_date": "2026-01-26",
+  "assets": { "directory": "." }
+}
