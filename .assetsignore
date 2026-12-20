@@ -1,0 +1,8 @@
+.git
+.assetsignore
+README.md
+README.txt
+LICENSE.txt
+netlify.toml
+wrangler.jsonc
+assets/sass
