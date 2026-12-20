@@ -9,7 +9,9 @@
 //   GRAPH_CLIENT_SECRET  (secret)  App registration client secret
 //   GRAPH_SENDER         (text)    Mailbox the form sends from, e.g. hello@craigmutoko.co.uk
 //   CONTACT_TO           (text)    Where enquiries go, e.g. hello@craigmutoko.co.uk
-// Until all five are set, the form stays hidden and visitors see the email button instead.
+//   HUBSPOT_TOKEN        (secret)  Optional. HubSpot private app token with crm.objects.contacts.write.
+//                                  When set, every enquiry is also added to HubSpot as a contact with a note.
+// The form shows when email (all five Graph settings) or HubSpot is configured; otherwise it stays hidden.
 
 const CANONICAL_HOST = 'www.craigmutoko.co.uk';
 
@@ -47,8 +49,33 @@ function json(obj, status = 200) {
   });
 }
 
-function formEnabled(env) {
+function emailEnabled(env) {
   return Boolean(env.GRAPH_TENANT_ID && env.GRAPH_CLIENT_ID && env.GRAPH_CLIENT_SECRET && env.GRAPH_SENDER && env.CONTACT_TO);
+}
+
+function formEnabled(env) {
+  return emailEnabled(env) || Boolean(env.HUBSPOT_TOKEN);
+}
+
+// Create or update the contact in HubSpot and attach the message as a note.
+async function recordInHubSpot(env, { name, email, company, message, page }) {
+  const hs = (path, body, method = 'POST') => fetch('https://api.hubapi.com' + path, {
+    method,
+    headers: { authorization: `Bearer ${env.HUBSPOT_TOKEN}`, 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  const [firstname, ...rest] = name.split(/\s+/);
+  const r = await hs('/crm/v3/objects/contacts/batch/upsert', {
+    inputs: [{ idProperty: 'email', id: email, properties: { email, firstname, lastname: rest.join(' '), company, lifecyclestage: 'lead', hs_lead_status: 'NEW' } }],
+  });
+  if (!r.ok) throw new Error('hubspot contact ' + r.status);
+  const contactId = (await r.json()).results?.[0]?.id;
+  if (!contactId) return;
+  const n = await hs('/crm/v3/objects/notes', {
+    properties: { hs_timestamp: new Date().toISOString(), hs_note_body: `<p><b>Website enquiry</b> (${esc(page || 'site')})</p><p>${esc(message).replace(/\n/g, '<br>')}</p>` },
+    associations: [{ to: { id: contactId }, types: [{ associationCategory: 'HUBSPOT_DEFINED', associationTypeId: 202 }] }],
+  });
+  if (!n.ok) throw new Error('hubspot note ' + n.status);
 }
 
 function esc(s) {
@@ -90,6 +117,15 @@ async function handleContact(request, env) {
     return json({ error: 'Please add your name, a valid email address and a message.' }, 400);
   }
 
+  let hubspotOk = false;
+  if (env.HUBSPOT_TOKEN) {
+    try { await recordInHubSpot(env, { name, email, company, message, page }); hubspotOk = true; }
+    catch (err) { console.error('contact form hubspot', err.message); }
+  }
+  if (!emailEnabled(env)) {
+    return hubspotOk ? json({ ok: true }) : json({ error: 'Something went wrong. Please email hello@craigmutoko.co.uk instead.' }, 502);
+  }
+
   const html = `<p><b>Name:</b> ${esc(name)}<br><b>Email:</b> ${esc(email)}<br><b>Company:</b> ${esc(company || '-')}<br><b>Page:</b> ${esc(page || '-')}</p><p>${esc(message).replace(/\n/g, '<br>')}</p>`;
   try {
     const token = await graphToken(env);
@@ -108,8 +144,8 @@ async function handleContact(request, env) {
     });
     if (!r.ok) throw new Error('sendMail ' + r.status);
   } catch (err) {
-    console.error('contact form', err.message);
-    return json({ error: 'Something went wrong. Please email hello@craigmutoko.co.uk instead.' }, 502);
+    console.error('contact form email', err.message);
+    if (!hubspotOk) return json({ error: 'Something went wrong. Please email hello@craigmutoko.co.uk instead.' }, 502);
   }
   return json({ ok: true });
 }
